@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mighty.</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Times New Roman', Times, serif;
+            transition: all 0.5s ease;
+        }
+        .screen{
+            width: 100%;
+            height: 80vh;
+            background-image: url(https://preview.colorlib.com/theme/mighty/images/hero_1.jpg);
+            background-position: center;
+            background-size: cover;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: white;
+            position: relative; 
+            z-index: 1;
+        }
+        .overlay{
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6); 
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+        .nav, .hero {
+            position: relative;
+            z-index: 2; 
+        }
+        .nav{
+            width: 100%;
+            height: 10%;
+            display: flex;
+            align-items: center;
+            justify-content: space-evenly;
+            font-weight: bold;
+            font-size: 5ch;
+        }
+        .nav > .logo > h1{
+            font-size: 1.5ch;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .nav > .links > h1{
+            font-size: 1.5ch;
+        }
+        .hero{
+            width: 100%;
+            height: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 20vh;
+        }
+        .hero > h1{
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 6ch;
+            text-align: center;
+        }
+        .hero > p{
+            text-align: center;
+            font-size: 2.5ch;
+            margin-top: 20px;
+        }
+        .hero > button{
+            width: 10%;
+            height: 5vh;
+            border-radius: 100px;
+            border: 2px solid white;
+            background-color: transparent;
+            color: white;
+            transition: all 0.5s ease;
+        }
+        .hero > button:hover{
+            border: 2px solid rgb(171, 171, 171);
+            transform: scale(1.1);
+        }
+        .about{
+            width: 100%;
+            height: 70vh;
+            margin-top: 10vh;
+            background-color: whitesmoke;
+            display: flex;
+            align-items: center;
+            justify-content: space-evenly;
+        }
+        .about > .us{
+            width: 25%;
+            height: 50%;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: left;
+            text-align: left;
+        }
+        .about > .us > button{
+            width: 30%;
+            height: 4vh;
+            background-color: rgb(19, 170, 107);
+            border-radius: 50px;
+            border: none;
+            color: white;
+            transition: all 0.5s ease;
+        }
+        .about > .us > button:hover{
+            background-color: rgb(16, 144, 91);
+            transform: scale(1.1);
+        }
+        .about > .img{
+            width: 25%;
+            height: 80%;
+            object-fit: cover;
+        }
+        .about > .img > img{
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 20px;
+        }
+        .prog{
+            width: 25%;
+            height: auto;
+            margin: 20px;
+        }
+        .prog > h3{
+            margin: 20px;
+        }
+        .prog >.bar{
+            display: flex;
+            flex-direction: column;
+            margin: 20px;
+        }
+        .prog > .bar > .cont{
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+
+        }
+        .progress{
+            border-radius: 0 !important;
+        }
+        .progress-bar{
+            background-color: rgb(19, 170, 107);
+        }
+        .service{
+            padding-top: 10vh;
+            width: 100%;
+            height: 50vh;
+            background-color: rgb(233, 233, 233);
+            margin-top: 10vh;
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+        }
+        .cart{
+            width: 100%;
+            height: auto;
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+            margin-top: 5vh;
+        }
+        .card{
+            height: 15rem !important;
+            gap: 10px;
+            margin-top: 20px;
+            transition: all 0.5s ease;
+        }
+        .card:hover{
+           transform: scale(1.05);
+           box-shadow: 0 0 10px rgb(153, 153, 153);
+           cursor: pointer;
+        }
+            .work{
+        width: 100%;
+        height: auto;
+        background-color: whitesmoke;
+        margin-top: 10vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding-bottom: 10vh;
+    }
+    .work > h1{
+        padding-top: 5vh;
+    }
+    .col1, .col2{
+        display: flex;
+        justify-content: center;
+        gap: 10vh;
+        padding-left: 3vh;
+        align-items: center;
+        width: 100%;
+        height: auto;
+        margin: 5vh 0;
+    }
+    .cart-h{
+        width: 250px;
+        height: 200px;
+        position: relative;
+        overflow: hidden;
+        border-radius: 12px;
+        transition: all 0.4s ease;
+    }
+    .cart-h > .img{
+        width: 100%;
+        height: 100%;
+    }
+    .cart-h > .img > img{
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 12px;
+        display: block;
+    }
+    .cart-h > .hover{
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0,0,0,0.6);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 3rem;
+        font-weight: bold;
+        border-radius: 12px;
+        opacity: 0;
+        transition: opacity 0.4s ease;
+    }
+    .cart-h:hover .hover{
+        opacity: 1;
+        cursor: pointer;
+    }
+    .cart-h:hover{
+        transform: scale(1.05);
+        box-shadow: 0 0 10px rgb(194, 194, 194);
+    }   
+    footer{
+        width: 100%;
+        height: 6vh;
+        background-color: rgb(205, 205, 205);
+        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    </style>
+</head>
+  <body>
+    <div class="screen">
+        <!-- Overlay -->
+        <div class="overlay"></div>
+        <!-- Navbar -->
+        <div class="nav">
+            <div class="logo">
+                <h1>Mighty.</h1>
+            </div>
+            <div class="links">
+                <h1><i class="fa-solid fa-bars"></i></h1>
+            </div>
+        </div>
+        <!-- Hero -->
+        <div class="hero">
+            <h1>Mighty Web Design Agency</h1>
+            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Soluta veritatis in <br> tenetur doloremque, maiores doloribus officia iste. Dolores.</p>
+            <button>Contact Us</button>
+        </div>
+    </div>
+    <!-- About -->
+    <div class="about">
+        <div class="us">
+            <h2>About Us</h2>
+            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Beatae voluptatem mollitia obcaecati quod maxime. Soluta libero eligendi voluptatum, natus debitis.</p>
+            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Rerum, quasi!</p>
+            <button>Our Works</button>
+        </div>
+        <div class="img">
+            <img src="https://preview.colorlib.com/theme/mighty/images/about_1.jpg" alt="about-img">
+        </div>
+        <div class="prog">
+            <h3>Our expertise and skills</h3>
+            <div class="bar">
+                <div class="cont">
+                    <h4>Writing</h4>
+                    <h6>55%</h6>
+                </div>            
+            <div class="progress" role="progressbar" aria-label="Example with label" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">
+  <div class="progress-bar" style="width: 55%">55%</div>
+</div>
+        </div>
+        <div class="bar">
+                <div class="cont">
+                    <h4>WordPress</h4>
+                    <h6>55%</h6>
+                </div>            
+            <div class="progress" role="progressbar" aria-label="Example with label" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">
+  <div class="progress-bar" style="width: 55%">55%</div>
+</div>
+        </div>
+        <div class="bar">
+                <div class="cont">
+                    <h4>Bootstrap</h4>
+                    <h6>55%</h6>
+                </div>            
+            <div class="progress" role="progressbar" aria-label="Example with label" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">
+  <div class="progress-bar" style="width: 55%">55%</div>
+</div>
+        </div>
+        <div class="bar">
+                <div class="cont">
+                    <h4>j-query</h4>
+                    <h6>55%</h6>
+                </div>            
+            <div class="progress" role="progressbar" aria-label="Example with label" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">
+  <div class="progress-bar" style="width: 55%">55%</div>
+</div>
+        </div>
+    </div>
+    </div>
+
+    <!-- Services -->
+    <div class="service">
+        <h1>Our Services</h1>
+        <div class="cart">
+<div class="card" style="width: 20rem;">
+  <div class="card-body">
+    <h2 class="card-title"><i class="fa-solid fa-desktop" style="color: #000000;"></i></h2>
+    <h6 class="card-subtitle mb-2 text-body-light">Web Design</h6>
+    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card’s content.</p>
+  </div>
+</div>
+<div class="card" style="width: 20rem;">
+  <div class="card-body">
+    <h2 class="card-title"><i class="fa-solid fa-desktop" style="color: #000000;"></i></h2>    <h6 class="card-subtitle mb-2 text-body-light">Graphic Design</h6>
+    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card’s content.</p>
+  </div>
+</div>
+<div class="card" style="width: 20rem;">
+  <div class="card-body">
+    <h2 class="card-title"><i class="fa-solid fa-desktop" style="color: #000000;"></i></h2>    <h6 class="card-subtitle mb-2 text-body-light">Web Apps</h6>
+    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card’s content.</p>
+  </div>
+</div>
+<div class="card" style="width: 20rem;">
+  <div class="card-body">
+    <h2 class="card-title"><i class="fa-solid fa-desktop" style="color: #000000;"></i></h2>    <h6 class="card-subtitle mb-2 text-body-light">Ecommerce</h6>
+    <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card’s content.</p>
+  </div>
+</div>
+        </div>
+    </div>
+    <!-- Works -->
+<div class="work">
+    <h1>Our Works</h1>
+    <div class="col1">
+        <div class="cart-h">
+            <div class="hover"><i class="fa-solid fa-plus" style="color: #ffffff;"></i></div>
+            <div class="img"><img src="https://preview.colorlib.com/theme/mighty/images/img_1.jpg" alt="01"></div>
+        </div>
+        <div class="cart-h">
+            <div class="hover"><i class="fa-solid fa-plus" style="color: #ffffff;"></i></div>
+            <div class="img"><img src="https://preview.colorlib.com/theme/mighty/images/img_2.jpg" alt="02"></div>
+        </div>
+        <div class="cart-h">
+            <div class="hover"><i class="fa-solid fa-plus" style="color: #ffffff;"></i></div>
+            <div class="img"><img src="https://preview.colorlib.com/theme/mighty/images/img_3.jpg" alt="03"></div>
+        </div>
+    </div>
+    <div class="col2">
+        <div class="cart-h">
+            <div class="hover"><i class="fa-solid fa-plus" style="color: #ffffff;"></i></div>
+            <div class="img"><img src="https://preview.colorlib.com/theme/mighty/images/img_4.jpg" alt="04"></div>
+        </div>
+        <div class="cart-h">
+            <div class="hover"><i class="fa-solid fa-plus" style="color: #ffffff;"></i></div>
+            <div class="img"><img src="https://preview.colorlib.com/theme/mighty/images/img_5.jpg" alt="05"></div>
+        </div>
+        <div class="cart-h">
+            <div class="hover"><i class="fa-solid fa-plus" style="color: #ffffff;"></i></div>
+            <div class="img"><img src="https://preview.colorlib.com/theme/mighty/images/img_6.jpg" alt="06"></div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <h5>Copyright ©2025 All rights reserved | This template is made with <i class="fa-solid fa-heart" style="color: #ff0000;"></i> by <span style="color: rgb(16, 144, 91);">Colorlib</span></h5>
+</footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
